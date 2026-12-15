@@ -1,0 +1,52 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod-1
+  labels:
+    purpose: affinity
+spec:
+  containers:
+    # Similar to: docker run -d --name nginx nginx
+    - name: nginx
+      image: nginx
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod-2
+spec:
+  affinity:
+    podAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+      - labelSelector:
+          matchExpressions:
+          - key: purpose
+            operator: In
+            values:
+            - affinity
+        topologyKey: topology.kubernetes.io/zone
+  containers:
+    # Similar to: docker run -d --name nginx nginx
+    - name: nginx
+      image: nginx
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod-2
+spec:
+  podAntiAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+      # - weight: 100
+      #   podAffinityTerm:
+      - labelSelector:
+          matchExpressions:
+          - key: purpose
+            operator: In
+            values:
+            - affinity
+        topologyKey: topology.kubernetes.io/zo
+  containers:
+    # Similar to: docker run -d --name nginx nginx
+    - name: nginx
+      image: nginx
