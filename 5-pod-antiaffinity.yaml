@@ -33,9 +33,10 @@ spec:
 apiVersion: v1
 kind: Pod
 metadata:
-  name: pod-2
+  name: pod-3
 spec:
-  podAntiAffinity:
+  affinity:
+    podAntiAffinity:
       requiredDuringSchedulingIgnoredDuringExecution:
       # - weight: 100
       #   podAffinityTerm:
