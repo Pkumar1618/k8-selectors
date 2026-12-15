@@ -7,3 +7,8 @@ spec:
     # Similar to: docker run -d --name nginx nginx
     - name: nginx
       image: nginx
+  tolerations:
+    - key: "hardware"
+      operator: "Equal"
+      value: "gpu"
+      effect: "NoSchedule"
